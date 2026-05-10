@@ -1,0 +1,94 @@
+
+:root {
+    color-scheme: dark;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-feature-settings: 'ss01' 1, 'ss02' 1;
+}
+
+.ipi-noise {
+    position: relative;
+}
+
+.ipi-noise::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+}
+
+.ipi-gradient-orbit {
+    position: absolute;
+    inset: -25% -25% auto auto;
+    width: 780px;
+    height: 780px;
+    background: radial-gradient(circle at 30% 30%, rgba(79,140,255,0.42), rgba(46,211,183,0.08) 42%, rgba(11,18,32,0) 70%);
+    filter: blur(14px);
+    transform: translate3d(0,0,0);
+    animation: ipiFloat 12s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.ipi-gradient-orbit-2 {
+    position: absolute;
+    inset: auto auto -25% -25%;
+    width: 720px;
+    height: 720px;
+    background: radial-gradient(circle at 50% 50%, rgba(255,92,122,0.28), rgba(255,176,32,0.06) 40%, rgba(11,18,32,0) 72%);
+    filter: blur(16px);
+    transform: translate3d(0,0,0);
+    animation: ipiFloat 14s ease-in-out infinite reverse;
+    pointer-events: none;
+}
+
+@keyframes ipiFloat {
+    0% {
+        transform: translate3d(0px, 0px, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(-18px, 22px, 0) scale(1.03);
+    }
+    100% {
+        transform: translate3d(0px, 0px, 0) scale(1);
+    }
+}
+
+.ipi-glass {
+    background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+    border: 1px solid rgba(233,240,255,0.08);
+    box-shadow: 0 22px 60px rgba(0,0,0,0.22);
+    backdrop-filter: blur(14px);
+}
+
+.ipi-scrollbar::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.ipi-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(233,240,255,0.14);
+    border-radius: 999px;
+    border: 2px solid rgba(11,18,32,0.8);
+}
+
+.ipi-scrollbar::-webkit-scrollbar-track {
+    background: rgba(11,18,32,0.6);
+}
+
+.ipi-leaflet-tooltip {
+    background: rgba(15,26,43,0.92);
+    border: 1px solid rgba(233,240,255,0.12);
+    color: rgba(233,240,255,0.85);
+    border-radius: 14px;
+    padding: 10px 12px;
+    box-shadow: 0 22px 70px rgba(0,0,0,0.45);
+    backdrop-filter: blur(10px);
+}
